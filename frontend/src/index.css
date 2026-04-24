@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", serif;
+
+  --color-olea-orange: #F29F41;
+  --color-olea-terracotta: #A64B29;
+  --color-olea-dark: #3D211B;
+  --color-olea-yellow: #FFC107;
+  --color-olea-bg: #FDFBF9;
+}
+
+body {
+  @apply bg-[var(--color-olea-bg)] text-slate-800 font-sans antialiased;
+}
+
+html.dark {
+  --color-olea-bg: #120f0d;
+  --color-olea-dark: #f6eee8;
+  --color-olea-terracotta: #f2a378;
+  --color-olea-orange: #ffb34f;
+  --color-olea-yellow: #ffd25a;
+  color-scheme: dark;
+}
+
+html.dark body {
+  @apply bg-[var(--color-olea-bg)] text-slate-200;
+}
+
+/* Dark-mode overrides for frequently used utility classes */
+html.dark .glass {
+  @apply bg-slate-900/75 border-white/10;
+}
+
+html.dark .neo-border {
+  @apply border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.35)];
+}
+
+html.dark .african-pattern {
+  opacity: 0.08;
+}
+
+html.dark .bg-olea-dark { background-color: #0c0a09 !important; }
+html.dark .bg-olea-bg { background-color: #120f0d !important; }
+html.dark .bg-olea-terracotta { background-color: #6e3828 !important; }
+
+html.dark .bg-white\/90,
+html.dark .bg-white\/80,
+html.dark .bg-white\/50,
+html.dark .bg-white\/5 {
+  background-color: rgba(18, 22, 31, 0.88) !important;
+}
+
+html.dark .bg-amber-50\/80 {
+  background-color: rgba(63, 48, 24, 0.45) !important;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-slate-200,
+html.dark .bg-slate-300 {
+  background-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+html.dark .text-olea-dark,
+html.dark .text-slate-800,
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-slate-400,
+html.dark .text-olea-dark\/50,
+html.dark .text-olea-dark\/40,
+html.dark .text-olea-dark\/30 {
+  color: #e5e7eb !important;
+}
+
+html.dark .text-olea-terracotta,
+html.dark .text-olea-terracotta\/80 {
+  color: #ffb283 !important;
+}
+
+html.dark .border-olea-dark\/5,
+html.dark .border-olea-dark\/10,
+html.dark .border-white\/10,
+html.dark .border-white\/20,
+html.dark .border-amber-200 {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+html.dark .hover\:bg-white:hover,
+html.dark .hover\:bg-white\/10:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark .text-white\/80,
+html.dark .text-white\/60,
+html.dark .text-white\/30,
+html.dark .text-slate-300,
+html.dark .text-slate-300\/50 {
+  color: #e5e7eb !important;
+}
+
+html.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.2) !important; }
+html.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.2) !important; }
+html.dark .bg-rose-50 { background-color: rgba(190, 24, 93, 0.15) !important; }
+html.dark .text-amber-700 { color: #fbbf24 !important; }
+html.dark .text-amber-600 { color: #fcd34d !important; }
+html.dark .text-amber-800 { color: #fef3c7 !important; }
+html.dark .text-rose-700 { color: #fecdd3 !important; }
+html.dark .border-rose-200 { border-color: rgba(251, 113, 133, 0.45) !important; }
+
+.glass {
+  @apply bg-white/80 backdrop-blur-xl border border-olea-dark/5 shadow-sm;
+}
+
+.neo-border {
+  @apply border border-olea-dark/10 shadow-[0_4px_20px_rgba(61,33,27,0.05)];
+}
+
+.olea-gradient {
+  background: linear-gradient(135deg, var(--color-olea-orange) 0%, var(--color-olea-terracotta) 100%);
+}
+
+.olea-text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, var(--color-olea-orange) 0%, var(--color-olea-terracotta) 100%);
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--color-olea-orange), transparent);
+  opacity: 0.2;
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Pan-African Pattern Overlay */
+.african-pattern {
+  background-image: radial-gradient(var(--color-olea-dark) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  opacity: 0.03;
+}
